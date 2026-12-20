@@ -156,15 +156,41 @@ The following table summarizes the mechanics implemented during development.
 | Running Animation | Sprite-based animation | ⚠️ Refinement needed |
 | Jumping Animation | Sprite-based animation | ✅ Implemented |
 
-*Status reflects the development information currently documented. Individual code implementations will be added after checking the project scripts.*
 
 ---
 
-# 04. Player Movement
+# 04. Player Movement ( Without the Animation)
 
 Player movement was one of the foundational systems developed for the platformer.
 
-The player can move through the game environment and use the implemented movement functionality to navigate the level.
+The player can move through the game environment and use the Input Action system allows movement to be functional across the level.
+```csharp
+public InputActionAssets inputActions;
+//This allows us to pull directly from Unity New Input system. What we are doing is that we are declaring the file that stores our own input configuration in unity input system. `inputActions` is a reference to that file.
+public InputAction move;
+public InputAction jump
+public InputAction attack;
+```
+
+This allows me to use Unity's newer Input System rather than relying exclusively on manually checking keyboard inputs with:
+
+```csharp
+public void()
+{
+  if(Input.GetKeydown(KeyCode.Space))
+  {
+    ///space was pressed
+  }
+}
+```
+
+
+
+```csharp
+public Vector2 jumpAmt
+public Vector2 moveAmt;
+```
+This shows 
 
 The movement system also works alongside the character's animation setup, allowing the player's visual state to correspond with gameplay actions.
 
