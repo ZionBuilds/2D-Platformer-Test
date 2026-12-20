@@ -199,12 +199,28 @@ public void()
 
 The New one does not allow that because its able to translate whatever your on mouse and keyboard , controller or any device.
 
+Vector2 mathematics:
+
 
 ```csharp
 public Vector2 jumpAmt
 public Vector2 moveAmt;
 ```
-This shows 
+
+This is particularly important because Unity's Vector2 shows only two-dimensional vectors which is the X and Y axis.
+For example:
+X: horizontal direction.
+Y: vertical direction.
+
+This is useful for:
+Horizontal player movement.
+Vertical jumping.
+Directional movement.
+And applying forces and velocity.
+
+We can use Unity's existing mathematical structures instead of reinventing. 
+
+> Important: We will reinvent a physics engine for our own custom Vectors, rigidbody since this will be in future development.
 
 The movement system also works alongside the character's animation setup, allowing the player's visual state to correspond with gameplay actions.
 
