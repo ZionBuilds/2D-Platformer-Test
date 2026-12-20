@@ -171,8 +171,21 @@ public InputAction move;
 public InputAction jump
 public InputAction attack;
 ```
+Then: 
+```chsharp
+private void Awake()
+{
+    move = inputActions.FindAction("Move");
+    jump = inputActions.FindAction("Jump");
+    attack = inputActions.FindAction("Attack");
+}
+```
 
-This allows me to use Unity's newer Input System rather than relying exclusively on manually checking keyboard inputs with:
+This retrieves individual actions we made from an Input Action Asset.
+Separating the movement , `amt` , jumping, and attacking into distinct input actions.
+
+
+This allows me to use Unity's newer Input System rather than relying exclusively on manually checking keyboard inputs with. Addtionally saying if you want cross compatablity, the older input system limits to one device inputs then for another.:
 
 ```csharp
 public void()
@@ -184,6 +197,7 @@ public void()
 }
 ```
 
+The New one does not allow that because its able to translate whatever your on mouse and keyboard , controller or any device.
 
 
 ```csharp
