@@ -222,6 +222,33 @@ We can use Unity's existing mathematical structures instead of reinventing.
 
 > Important: We will reinvent a physics engine for our own custom Vectors, rigidbody since this will be in future development.
 
+Rigidbody2D integration
+
+private Rigidbody2D rigidBody;
+
+void Start()
+{
+    rigidBody = GetComponent<Rigidbody2D>();
+}
+
+We need to get Rigidbody2D attached to the  player GameObject, which gives the script we made physics properties.
+
+
+Gameplay state management
+
+public bool canJump;
+public int playerFacing;
+
+
+
+Variable Purpose: 
+I made canJump Boolean state to represent whether if jumping is allowed. 
+
+The playerFacing Integer is also to represent the player's facing direction.
+
+Like -1 and 1. 
+
+
 The movement system also works alongside the character's animation setup, allowing the player's visual state to correspond with gameplay actions.
 
 ### Implemented Functionality
