@@ -90,6 +90,9 @@ The main development goals included:
 | Animation | Create running and jumping animations |
 | UI | Display game-state information through a Canvas |
 
+<img width="1172" height="907" alt="Screenshot 2026-12-21 102813" src="https://github.com/user-attachments/assets/2e6470c8-cc78-4be7-a37d-6e872854c561" />
+
+
 ### Core Development Focus
 
 The project brought together three major areas of development:
@@ -481,6 +484,8 @@ This introduces a consequence for gameplay interactions and makes the player's h
 ### Screenshot
 
 ![Player Health](images/player-health.png)
+<img width="460" height="952" alt="Screenshot 2026-12-22 103209" src="https://github.com/user-attachments/assets/28c738df-eb43-4d08-b539-072192e1d013" />
+
 
 ---
 
