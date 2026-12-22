@@ -460,10 +460,10 @@ public class PlayerMovementScript : MonoBehaviour
 
 | Item | Documentation |
 |---|---|
-| Script | `[Script filename]` |
-| Main Function | `[Function name]` |
-| Input Handling | `[Verified input implementation]` |
-| Movement Logic | `[Verified movement implementation]` |
+| Script | `[PlayerMovementScript.cs]` |
+| Main Function | `[Movement and interactions]` |
+| Input Handling | `[Input Actions & Vector]` |
+| Movement Logic | `[Reads input actions (Move, Jump, Attack). The animator speed based on movement input. Detects jump press and sets animation flags]` |
 
 ### Video of Run Animation
 
