@@ -279,7 +279,7 @@ The movement system also works alongside the character's animation setup, allowi
 | Input Handling | `[Verified input implementation]` |
 | Movement Logic | `[Verified movement implementation]` |
 
-### Screenshot
+### Video of Run Animation
 
 https://github.com/user-attachments/assets/c0ddca6c-d370-4e46-807b-30c5fdf1bca5 
 
