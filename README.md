@@ -262,7 +262,7 @@ The movement system also works alongside the character's animation setup, allowi
 
 ### C# Implementation
 
-**Relevant source file:** `[Insert actual script filename]`
+**Relevant source file:** `[PlayerMovementScript.cs]`
 
 ```csharp
 
