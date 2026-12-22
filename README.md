@@ -322,7 +322,7 @@ This required coordinating the player's gameplay behavior with the character's v
 
 ### Screenshot
 
-![Player Jumping](images/player-jumping.png)
+https://github.com/user-attachments/assets/949dd744-1e63-4cf0-9f5f-4d4ad962becc 
 
 ---
 
