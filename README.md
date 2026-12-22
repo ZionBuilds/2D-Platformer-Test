@@ -281,7 +281,7 @@ The movement system also works alongside the character's animation setup, allowi
 
 ### Screenshot
 
-![Player Movement](images/player-movement.png)
+https://github.com/user-attachments/assets/c0ddca6c-d370-4e46-807b-30c5fdf1bca5 
 
 ---
 
