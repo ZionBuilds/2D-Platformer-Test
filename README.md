@@ -638,11 +638,11 @@ public class ProjectileScript : MonoBehaviour
 
 | Item | Documentation |
 |---|---|
-| Shooting Script | `[Script filename]` |
-| Projectile Script | `[Script filename]` |
-| Shooting Function | `[Function name]` |
-| Projectile Creation | `[Verified implementation]` |
-| Projectile Behavior | `[Verified implementation]` |
+| Shooting Script | `[PlayerMovementScript.cs]` |
+| Projectile Script | `[ProjectileScript.cs]` |
+| Shooting Function | `[Interacts with player movement and causes it to shoot]` |
+| Projectile Creation | `[It Instantiates at the player direction , and moves ]` |
+| Projectile Behavior | `[It is called at the player position and moved but destroys if it is over 1 second. If interacted with enemy it will destroy it]` |
 
 ### Screenshot
 
