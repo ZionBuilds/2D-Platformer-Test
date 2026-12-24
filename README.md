@@ -518,7 +518,25 @@ The platformer also includes a shooting mechanic.
 
 This feature allows the player to use a projectile-based attack as part of the gameplay experience.
 
-The implementation involves documenting how the shooting action is triggered and how projectiles interact with the game environment.
+## Player Shooting Animation
+
+> This project focuses on developing and implementing player shooting animations in Unity.
+
+#### Current Development Status
+
+I am currently working on the player's shooting animation system, including:
+
+- Shooting while idle.
+- Shooting while running.
+- Additional shooting animation states planned for future development.
+
+> Development Notes
+
+> This section is currently under development. Additional visual references, gameplay footage, and implementation details will be added as development progresses.
+
+Status: Work in Progress
+
+For the  implementation of Shooting itself involves how the shooting action is triggered and how projectiles interact with the game environment.
 
 ### Implemented Functionality
 
