@@ -546,22 +546,92 @@ For the  implementation of Shooting itself involves how the shooting action is t
 
 ### C# Implementation
 
-**Relevant source file:** `[Insert actual script filename]`
+**Relevant source file:** `[PlayerMovementScript.cs]`
 
 ```csharp
+if(move.ReadValue<Vector2>().x < 0)
+        {
+            playerFacing = -1;
+        }
 
-// Insert the actual shooting implementation here.
+        if(move.ReadValue<Vector2>().x > 0)
+        {
+            playerFacing = 1;
+        }
+
+        if(attack.WasPressedThisFrame())
+        {
+            FireProjectiles(playerFacing);
+        }
+
+void FireProjectiles(int dir)
+    {
+        if(dir == 1)
+        {
+            projectile.GetComponent<ProjectileScript>().xMove = .15f;
+            Instantiate(projectile,rightSpawn.GetComponent<Transform>().position, Quaternion.identity);
+        }
+
+        if(dir == -1)
+        {
+            projectile.GetComponent<ProjectileScript>().xMove = -.15f;
+            Instantiate(projectile,leftSpawn.GetComponent<Transform>().position, Quaternion.identity);
+
+        }
+    }
 
 ```
 
 ### Projectile Implementation
 
-**Relevant source file:** `[Insert projectile script filename]`
+**Relevant source file:** `[ProjectileScript.cs]`
 
 ```csharp
+using UnityEngine;
 
-// Insert the actual projectile movement or behavior code here.
+public class ProjectileScript : MonoBehaviour
+{
+    public Vector3 projectileMove;
+    public float xMove;
+    public float projectileTimer;
 
+    public GMscript gm;
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+       gm = GameObject.FindAnyObjectByType<GMscript>(); 
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+      projectileMove = new Vector3(xMove,0);
+      GetComponent<Transform>().position += projectileMove;
+
+      projectileTimer += Time.deltaTime;
+      
+      if(projectileTimer > 1f)
+        {
+            Destroy(gameObject);
+        }
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if(collision.gameObject.tag == "Enemy")
+        {
+            Destroy(collision.gameObject);
+            Destroy(gameObject);
+            gm.score += 1;
+            if(gm.score != 4)
+            {
+                gm.ActionLog();
+            }
+            
+            
+        }
+    }
+}
 ```
 
 ### Code Evidence
