@@ -944,9 +944,7 @@ This interaction connects the enemy collision system with the overall game-state
 | Enemy Destruction | `[Verified implementation]` |
 | GameManager Connection | `[Verified implementation]` |
 
-### Screenshot
 
-![Enemy Interaction](images/enemy-interaction.png)
 
 ---
 
