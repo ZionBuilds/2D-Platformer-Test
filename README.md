@@ -488,23 +488,70 @@ This required coordinating the player's gameplay behavior with the character's v
 
 ### C# Implementation
 
-**Relevant source file:** `[Insert actual script filename]`
+**Relevant source file:** `[PlayerMovementScript.cs]`
 
 ```csharp
+ public int maxJump = 2;
+ public Vector2 jumpAmt;
+ public InputAction jump;
+ public void Awake()
+    {
+        move = inputActions.FindAction("Move");
+    }
+    private Rigidbody2D rigidBody;
+    void Start()
+    {
+        rigidBody = GetComponent<Rigidbody2D>()
+        animator = GetComponent<Animator>();
+        canJump = false;
+    }
 
-// Insert the actual jumping implementation here.
+    void Update()
+    {
+        if(canJump == false && jump.WasPressedThisFrame())
+        {
+            canJump = true;
+            isGrounded = false;
+            animator.SetBool("CanJump", true);
+            
+        }
 
+        if(canJump == true)
+        {
+            if(jump.WasPressedThisFrame())
+            {
+                canJump = false;
+                rigidBody.AddForce(jumpAmt);
+            }
+        }       
+    }
+
+    private void OnLand()
+    {
+        isGrounded = true;
+        canJump = false;
+        animator.SetBool("CanJump",false);
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        
+        if(collision.gameObject.tag == "Platform")
+        {
+            OnLand();
+            
+        }
 ```
 
 ### Code Evidence
 
 | Item | Documentation |
 |---|---|
-| Script | `[Script filename]` |
-| Jump Function | `[Function name]` |
-| Input Handling | `[Verified implementation]` |
-| Physics Interaction | `[Verified implementation]` |
-| Animation Connection | `[Verified implementation]` |
+| Script | `[PlayerMovementScript.cs]` |
+| Jump Function | `[Allows them to Jump]` |
+| Input Handling | `[Input Actions , Bools , Animation, Ground detection]` |
+| Physics Interaction | `[RigidBody , Vectors]` |
+| Animation Connection | `[Use Animators to connect the Jump animation , and also programmed it in c#]` |
 
 ### Screenshot
 
