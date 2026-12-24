@@ -889,21 +889,48 @@ This interaction connects the enemy collision system with the overall game-state
 
 ### C# Implementation
 
-**Relevant source file:** `[Insert actual enemy or collision script filename]`
+**Relevant source file:** `[GMscript.cs]`
 
 ```csharp
 
-// Insert the actual enemy-player collision code here.
+    public void ActionLog()
+    {
+        actionText.text = "";
+        events.Add("The player defeated an enemy! Their score is now" + score + "\n" + "\n");
+
+        foreach(string s in events)
+        {
+            actionText.text += s;
+        }
+    }
 
 ```
 
 ### Enemy Destruction
 
-**Relevant source file:** `[Insert actual enemy destruction script filename]`
+**Relevant source file:** `[PlayerMovementScript.cs]`
 
 ```csharp
 
-// Insert the actual enemy destruction code here.
+        if(collision.gameObject.tag == "Enemy")
+        {
+            if(health > 0)
+            {
+                //
+                health -= 1;
+
+            }
+
+            else if(health <= 0)
+            {
+                gm.ActionLog(false);
+                //Destroy(gameObject);
+                Destroy(player.gameObject); 
+            }
+        
+                 
+        
+        }
 
 ```
 
@@ -911,8 +938,8 @@ This interaction connects the enemy collision system with the overall game-state
 
 | Item | Documentation |
 |---|---|
-| Enemy Script | `[Script filename]` |
-| Collision Function | `[Function name]` |
+| Enemy Script | `[PlayerMovementScript.cs]` |
+| Collision Function | `[I I collide with the tag with the enemy]` |
 | Collision Condition | `[Verified implementation]` |
 | Enemy Destruction | `[Verified implementation]` |
 | GameManager Connection | `[Verified implementation]` |
