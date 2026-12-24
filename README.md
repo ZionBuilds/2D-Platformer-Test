@@ -724,11 +724,15 @@ The collectible system also contributes to the overall game objective: the playe
 
 ### Score Management
 
-**Relevant source file:** `[Insert actual scoring script filename]`
+**Relevant source file:** `[PlayerMovementScript.cs]`
 
 ```csharp
 
-// Insert the actual score update code here.
+if(collision.gameObject.tag == "Coin")
+{
+    gameManager.GetComponent<GMscript>().score += 1;
+    Destroy(collision.gameObject);     
+}
 
 ```
 
@@ -748,7 +752,6 @@ Both requirements contribute to the overall win condition.
 
 ### Screenshot
 
-![Collectible Coins](images/collectible-coins.png)
 
 ---
 
@@ -774,33 +777,90 @@ This introduces a consequence for gameplay interactions and makes the player's h
 
 ### C# Implementation
 
-**Relevant source file:** `[Insert actual health script filename]`
-
+**Relevant source file:** `[GMscript.cs]`
 ```csharp
 
-// Insert the actual health management code here.
+using UnityEngine;
+using System.Collections.Generic;
+using TMPro;
+public class GMscript : MonoBehaviour
+{
+    public int score;
+    public TextMeshProUGUI actionText;
+    public List<string> events;
+    private bool endGame = false;
+
+    void Update()
+    {
+        if(score == 5 && !endGame)
+        {
+            endGame = true;
+            ActionLog(true);
+            Application.Quit();
+        }
+    }
+
+    public void ActionLog(bool won)
+    {
+        actionText.text = "";
+
+        if(won == true)
+        {
+            events.Add("The player won! Their score is" + score + "\n");
+
+        }
+
+        else
+        {
+            events.Add("The player lost. Thier Score is" + score + "\n");
+
+        }
+
+        foreach(string s in events)
+        {
+            actionText.text += s;
+        }
+    }
+    
+}
 
 ```
 
-### Damage Handling
+### C# Implementation
 
-**Relevant source file:** `[Insert actual damage handling script filename]`
+**Relevant source file:** `[PlayerMovementScript.cs]`
 
 ```csharp
 
-// Insert the actual damage or health reduction code here.
+        if(collision.gameObject.tag == "Enemy")
+        {
+            if(health > 0)
+            {
+                //
+                health -= 1;
+
+            }
+
+            else if(health <= 0)
+            {
+                gm.ActionLog(false);
+                //Destroy(gameObject);
+                Destroy(player.gameObject); 
+            }       
+        }
 
 ```
+
 
 ### Code Evidence
 
 | Item | Documentation |
 |---|---|
-| Health Variable | `[Actual variable name]` |
+| Health Variable | `[health]` |
 | Starting Health | `3` |
-| Damage Function | `[Function name]` |
-| Health Check | `[Verified condition]` |
-| Player Destruction | `[Verified implementation]` |
+| Damage Function | `[ Causes health to be destroyed when hit]` |
+| Health Check | `[ If health is over 0 then remove hp but if its to 0 then destroy the the player which is the game object itself]` |
+| Player Destruction | `[Add TextMeshPro , Booleans and Destroying GameObjects]` |
 
 ### Screenshot
 
