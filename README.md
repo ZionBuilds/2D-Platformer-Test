@@ -1186,9 +1186,10 @@ The workflow involved:
 
 ### Animator Screenshots
 
-![Animator Controller](images/animator-controller.png)
+![Animator <img width="1840" height="534" alt="Screenshot 2026-12-24 7 20 38 PM" src="https://github.com/user-attachments/assets/ee0f5022-5b18-471b-84fd-4b5de39af88c" />
+Controller](images/animator-controller.png)
 
-![Animator State Machine](images/animator-state-machine.png)
+
 
 ### C# Animation Integration
 
