@@ -692,7 +692,6 @@ public class ProjectileScript : MonoBehaviour
 | Projectile Creation | `[It Instantiates at the player direction , and moves ]` |
 | Projectile Behavior | `[It is called at the player position and moved but destroys if it is over 1 second. If interacted with enemy it will destroy it]` |
 
-### Screenshot
 
 
 
@@ -744,7 +743,7 @@ Both requirements contribute to the overall win condition.
 
 </details>
 
-### Screenshot
+
 
 
 ---
@@ -858,7 +857,7 @@ public class GMscript : MonoBehaviour
 
 ### Screenshot
 
-![Player Health](images/player-health.png)
+
 <img width="460" height="952" alt="Screenshot 2026-12-22 103209" src="https://github.com/user-attachments/assets/28c738df-eb43-4d08-b539-072192e1d013" />
 
 
@@ -1195,9 +1194,6 @@ If the project uses C# to update Animator parameters, document the relevant code
 
 ```csharp
 
-// Insert the verified Animator parameter or animation code here.
-
-```
 void Update()
     {
         animator.SetFloat("Speed", Mathf.Abs(moveAmt.magnitude * speed));
@@ -1309,7 +1305,7 @@ Rather than considering every implementation finished simply because the gamepla
 
 ---
 
-# 🧠 17. Technical Skills Developed
+#  17. Technical Skills Developed
 
 This project provided practical experience across several areas of game development.
 
@@ -1347,7 +1343,7 @@ A mechanic can function correctly while still requiring visual or technical impr
 
 ---
 
-# 📊 18. Project Status
+# 18. Project Status
 
 The following table tracks the current state of the project based on the development work documented so far.
 
