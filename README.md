@@ -1185,9 +1185,16 @@ The workflow involved:
 | Parameters | `[Document actual parameters after inspection]` |
 
 ### Animator Screenshots
+<img width="1861" height="730" alt="Screenshot 2026-12-24 7 23 55 PM" src="https://github.com/user-attachments/assets/6117665e-c41a-4a0d-bd56-c93e853d6fd1" />
+> This is the Idle animations
 
 ![Animator <img width="1840" height="534" alt="Screenshot 2026-12-24 7 20 38 PM" src="https://github.com/user-attachments/assets/ee0f5022-5b18-471b-84fd-4b5de39af88c" />
-Controller](images/animator-controller.png)
+
+This is the run animations 
+
+**Important Note** : I do have the jump animation and currently implementing shooting idle animation and shooting running animation I don't have the pictures or video for it. 
+
+
 
 
 
