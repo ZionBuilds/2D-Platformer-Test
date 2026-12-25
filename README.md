@@ -1194,6 +1194,10 @@ This is the run animations
 
 **Important Note** : I do have the jump animation and currently implementing shooting idle animation and shooting running animation I don't have the pictures or video for it. 
 
+Here's the animator itself : 
+
+https://github.com/user-attachments/assets/e6b7920b-354b-4c3c-a9ff-b7958456f5b6
+
 
 
 
@@ -1210,13 +1214,7 @@ If the project uses C# to update Animator parameters, document the relevant code
 
 ```
 
-### Current Animation Refinement
 
-The running functionality works, but the running animation currently has a visual glitch.
-
-The cause has not yet been confirmed. It may involve the animation clip, Animator Controller configuration, or the code connecting gameplay behavior to animation.
-
-This remains an area for further testing and refinement.
 
 ---
 
