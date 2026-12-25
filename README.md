@@ -155,8 +155,9 @@ The following table summarizes the mechanics implemented during development.
 | Enemy Interactions | Enemy-player collision | ✅ Implemented |
 | Game Over | Lose state after player defeat | ✅ Implemented |
 | Win Objective | Collect all coins and destroy all enemies | ✅ Implemented |
-| Running Animation | Sprite-based animation | ⚠️ Refinement needed |
+| Running Animation | Sprite-based animation |✅ Implemented |
 | Jumping Animation | Sprite-based animation | ✅ Implemented |
+| Shooting Animation(idle & running)| Sprite-based animation| Working on |
 
 
 ---
@@ -1133,7 +1134,7 @@ Connect Animations to Gameplay
 
 | Animation | Purpose | Status |
 |---|---|---|
-| Running | Represents the player's running movement |  Refinement needed ⚠️ |
+| Running | Represents the player's running movement | ✅ Implemented |
 | Jumping | Represents the player's jumping action | ✅ Implemented |
 
 ### Sprite Sheet Slicing
@@ -1141,17 +1142,16 @@ Connect Animations to Gameplay
 The sprite sheet was imported into Unity and sliced into individual sprite frames.
 
 These frames provided the visual assets used to assemble the player's animation clips.
-
+( Unfortunately wasn't able to have photos the sprite sheet slicing ) 
 
 ### Animation Clips
 
 After slicing the sprites, animation clips were created using the individual frames.
 
-**Screenshots:**
+<img width="1861" height="730" alt="Screenshot 2026-12-24 7 23 55 PM" src="https://github.com/user-attachments/assets/6117665e-c41a-4a0d-bd56-c93e853d6fd1" />
+> This is the Idle animations
 
-| Running Animation | Jumping Animation |
-|---|---|
-| ![Running Clip](images/running-animation.png) | ![Jumping Clip](images/jumping-animation.png) |
+<img width="1840" height="534" alt="Screenshot 2026-12-24 7 20 38 PM" src="https://github.com/user-attachments/assets/ee0f5022-5b18-471b-84fd-4b5de39af88c" />
 
 ---
 
@@ -1182,13 +1182,8 @@ The workflow involved:
 | Animation Clips | Contain the running and jumping animations |
 | States | Represent the animations within the Animator |
 | Transitions | Control movement between animation states |
-| Parameters | `[Document actual parameters after inspection]` |
+| Parameters | `[bool : Can Jump, Speed , Jump ]` |
 
-### Animator Screenshots
-<img width="1861" height="730" alt="Screenshot 2026-12-24 7 23 55 PM" src="https://github.com/user-attachments/assets/6117665e-c41a-4a0d-bd56-c93e853d6fd1" />
-> This is the Idle animations
-
-![Animator <img width="1840" height="534" alt="Screenshot 2026-12-24 7 20 38 PM" src="https://github.com/user-attachments/assets/ee0f5022-5b18-471b-84fd-4b5de39af88c" />
 
 This is the run animations 
 
@@ -1199,127 +1194,58 @@ Here's the animator itself :
 https://github.com/user-attachments/assets/e6b7920b-354b-4c3c-a9ff-b7958456f5b6
 
 
-
-
-
 ### C# Animation Integration
 
 If the project uses C# to update Animator parameters, document the relevant code below.
 
-**Relevant source file:** `[Insert actual script filename]`
+**Relevant source file:** `[PlayerMovementScript.cs]`
 
 ```csharp
 
 // Insert the verified Animator parameter or animation code here.
 
 ```
+void Update()
+    {
+        animator.SetFloat("Speed", Mathf.Abs(moveAmt.magnitude * speed));
+        
 
+        if(canJump == false && jump.WasPressedThisFrame())
+        {
+            canJump = true;
+            isGrounded = false;
+            animator.SetBool("CanJump", true);
+            
+        }
+
+        //if(jumpRemaining > 0 && jump.WasPressedThisFrame())
+        //{
+           // rigidBody.AddForce(jumpAmt);
+
+            
+        //}
+
+
+        //{
+           // animator.SetBool("Jump", canJump) = true;
+        //}
+
+        // we have to make where the player is in the air when he pressed the jump trigger 
+        bool flipped = moveAmt.x < 0;
+        this.transform.rotation = Quaternion.Euler(new Vector3(0f, flipped ? 180f: 0f, 0f));
+    }
+    private void FixedUpdate()
+    {
+        if(moveAmt != Vector2.zero)//(0,0)
+        {
+            var xMovement = moveAmt.x * speed * Time.deltaTime;
+            this.transform.Translate(new Vector3(xMovement, 0), Space.World);
+        }
+    }
+        
 
 
 ---
-
-#  14. C# Code Documentation
-
-This section is dedicated to the actual source code used in the project.
-
-The purpose is to connect each documented gameplay feature with its corresponding C# implementation.
-
-Rather than presenting generic Unity examples, this documentation will use the actual scripts from the project.
-
-**Code documentation standard:**
-
-- Only include code verified from the project.
-- Preserve the original implementation.
-- Identify the script associated with each feature.
-- Explain what the code demonstrates.
-- Leave sections empty until the correct implementation is available.
-
-# 14. C# Code Documentation
-
-This section is dedicated to the actual source code used in the project.
-
-The purpose is to connect each documented gameplay feature with its corresponding C# implementation.
-
-Rather than presenting generic Unity examples, this documentation will use the actual scripts from the project.
-
-**Code documentation standard:**
-
-- Only include code verified from the project.
-- Preserve the original implementation.
-- Identify the script associated with each feature.
-- Explain what the code demonstrates.
-- Leave sections empty until the correct implementation is available.
-
-## Source Code Evidence Table
-
-| Gameplay Feature | Script Name | Code Added |
-|---|---|---|
-| Player Movement | `[Filename]` | ⬜ |
-| Jumping | `[Filename]` | ⬜ |
-| Shooting | `[Filename]` | ⬜ |
-| Projectile Behavior | `[Filename]` | ⬜ |
-| Coin Collection | `[Filename]` | ⬜ |
-| Score Management | `[Filename]` | ⬜ |
-| Player Health | `[Filename]` | ⬜ |
-| Enemy Collision | `[Filename]` | ⬜ |
-| Enemy Destruction | `[Filename]` | ⬜ |
-| GameManager | `[Filename]` | ⬜ |
-| Win Condition | `[Filename]` | ⬜ |
-| Lose Condition | `[Filename]` | ⬜ |
-| Animation Integration | `[Filename]` | ⬜ |
-| UI Integration | `[Filename]` | ⬜ |
-
-## Additional Script Documentation
-
-Use this space for any additional scripts or mechanics discovered during the project review.
-
-### Script 01 — `[Script Name]`
-
-**Purpose:** `[Describe what the script controls.]`
-
-```csharp
-
-// Insert verified source code.
-
-```
-
-### Script 02 — `[Script Name]`
-
-**Purpose:** `[Describe what the script controls.]`
-
-```csharp
-
-// Insert verified source code.
-
-```
-
-### Script 03 — `[Script Name]`
-
-**Purpose:** `[Describe what the script controls.]`
-
-```csharp
-
-// Insert verified source code.
-
-```
-
-### Script 04 — `[Script Name]`
-
-**Purpose:** `[Describe what the script controls.]`
-
-```csharp
-
-// Insert verified source code.
-
-```
-
----
-
-#  15. Development Process
-
-Developing this platformer required working across several different parts of Unity.
-
-The project was not limited to writing C# scripts. It also involved configuring objects in the Unity Editor, working with imported visual assets, setting up animation systems, and connecting different gameplay components.
 
 ### Development Stages
 
@@ -1381,26 +1307,12 @@ Rather than considering every implementation finished simply because the gamepla
 
 | Area | Observation | Next Step |
 |---|---|---|
-| Running Animation | Running works, but the animation has a glitch | Inspect the animation clip, Animator Controller, and code |
-| Animation Integration | Needs further verification | Test the connection between gameplay and animation |
-| Code Documentation | Actual scripts still need to be added | Review and document the source files |
+| Shooting Animation | Shooting works, but the Shooting has an issue where its not directly instantiating at the player position | Inspect the `PlayerMovementScript.cs`, The Player inspector , and existing GameObjects |
+| Animation Integration | Needs further verification form Idle shooting and running shooting | Test the connection between gameplay and animation |
 | Gameplay Testing | Additional testing may reveal improvements | Test interactions and game-state behavior |
 
-### Running Animation Investigation
 
-One of the remaining tasks is resolving the running-animation glitch.
 
-The running mechanic itself works, so the issue is currently being treated as an animation refinement rather than a failure of the movement system.
-
-The next step is to inspect the animation clip, Animator transitions, and any relevant C# animation parameters to determine the cause.
-
-**Planned investigation:**
-
-- Review the running animation frames.
-- Inspect the Animator Controller.
-- Review animation transitions.
-- Inspect the C# code responsible for animation updates.
-- Test the animation during actual movement.
 
 ---
 
@@ -1434,7 +1346,7 @@ Creating animations involves more than importing a sprite sheet. The process als
 
 **3. Understanding the Relationship Between Code and the Editor**
 
-Not every part of a Unity project is implemented entirely through C#. Some systems involve a combination of scripts, Inspector configuration, imported assets, and visual editor tools.
+Not every part of a Unity project is implemented entirely through C#. Some systems involve a combination of scripts, Inspector configuration, the Animator, imported assets, and visual editor tools.
 
 **4. Testing and Refinement**
 
@@ -1453,7 +1365,7 @@ The following table tracks the current state of the project based on the develop
 |---|---|
 | Player Movement | ✅ |
 | Jumping | ✅ |
-| Shooting | ✅ |
+| Shooting |🔄  |
 | Running Functionality | ✅ |
 | Collectible Coins | ✅ |
 | Score Increases | ✅ |
@@ -1468,7 +1380,8 @@ The following table tracks the current state of the project based on the develop
 | Animation Clip Creation | ✅ |
 | Animator Controller Setup | ✅ |
 | Jumping Animation | ✅ |
-| Running Animation Refinement | 🔄 |
+| Running Animation Refinement |✅   |
+| Shooting & Running Shooting Anim|🔄| 
 | Full C# Source Documentation | 🔄 |
 | Final Screenshot Collection | 🔄 |
 
@@ -1483,7 +1396,7 @@ The following table tracks the current state of the project based on the develop
 
 ---
 
-# 🚀 19. Future Improvements
+#  19. Future Improvements
 
 The project provides a foundation for further development and refinement.
 
@@ -1491,10 +1404,9 @@ Potential next steps include:
 
 | Area | Potential Improvement |
 |---|---|
-| Animation | Fix the running-animation glitch |
 | Gameplay | Perform additional gameplay testing |
 | UI | Review the presentation of game-state screens |
-| Documentation | Add verified C# source code |
+| Documentation | Add any C# source code |
 | Visuals | Add screenshots of the development process |
 | Code Organization | Review script organization and responsibilities |
 | Game Feel | Refine movement and animation consistency |
@@ -1503,11 +1415,11 @@ These improvements will help make the project easier to understand, maintain, an
 
 ---
 
-# 📝 20. Final Reflection
+# 20. Final Reflection
 
 This project provided an opportunity to work through several important parts of 2D game development using Unity and C#.
 
-What made the assignment valuable was the combination of programming and visual development. Implementing movement, jumping, shooting, collectibles, scoring, health, and enemy interactions required thinking about how different mechanics contribute to a complete gameplay experience.
+What this allowed me to do  was have the combination of programming and visual development. Implementing movement, jumping, shooting, collectibles, scoring, health, and enemy interactions required thinking about how different mechanics contribute to a complete gameplay experience.
 
 The animation workflow added another layer to the development process. Working with sprite sheets, creating animation clips, and configuring an Animator Controller demonstrated how visual assets can be organized and connected to player behavior.
 
@@ -1519,46 +1431,6 @@ Ultimately, this project represents practical experience with Unity's 2D develop
 
 ---
 
-# 📂 Project Documentation
-
-Additional project materials can be organized in the following structure as they become available.
-
-```text
-2D-Platformer-Test/
-│
-├── README.md
-│
-├── Assets/
-│   ├── Scripts/
-│   ├── Sprites/
-│   ├── Animations/
-│   ├── Prefabs/
-│   └── Scenes/
-│
-├── Documentation/
-│   ├── Code-Examples/
-│   ├── Development-Notes/
-│   └── Screenshots/
-│
-└── images/
-    ├── gameplay.png
-    ├── player-movement.png
-    ├── player-jumping.png
-    ├── shooting-system.png
-    ├── collectible-coins.png
-    ├── player-health.png
-    ├── enemy-interaction.png
-    ├── game-over-ui.png
-    ├── sprite-sheet-slicing.png
-    ├── running-animation.png
-    ├── jumping-animation.png
-    ├── animator-controller.png
-    └── animator-state-machine.png
-```
-
-*The structure above is a suggested documentation layout, not a claim that every folder or file already exists in the Unity project.*
-
----
 
 <p align="center">
   <strong>UNITY · C# · GAME DEVELOPMENT</strong>
