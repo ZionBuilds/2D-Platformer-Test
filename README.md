@@ -715,13 +715,6 @@ The collectible system also contributes to the overall game objective: the playe
 
 ### C# Implementation
 
-**Relevant source file:** `[Insert actual collectible script filename]`
-
-```csharp
-
-// Insert the actual coin collection code here.
-
-```
 
 ### Score Management
 
