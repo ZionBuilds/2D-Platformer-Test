@@ -952,9 +952,12 @@ This interaction connects the enemy collision system with the overall game-state
 
 The project includes game-state handling through a GameManager.
 
+
 The GameManager is responsible for triggering the lose state when the player is defeated.
 
 The project also includes a level completion objective that requires the player to collect all coins and destroy all enemies.
+
+UI Game states like win or lose conditions and other UI elements
 
 ### Win Condition
 
@@ -978,11 +981,76 @@ The player can lose through the following situations:
 
 ### C# Implementation
 
-**Relevant source file:** `[Insert actual GameManager script filename]`
+**Relevant source file:** `[GMscript.cs]`
 
 ```csharp
 
-// Insert the actual GameManager code here.
+using UnityEngine;
+using System.Collections.Generic;
+using TMPro;
+public class GMscript : MonoBehaviour
+{
+    public int score;
+    public TextMeshProUGUI actionText;
+    public List<string> events;
+    
+    
+    
+
+    private bool endGame = false;
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        
+    }
+    void Update()
+    {
+        if(score == 5 && !endGame)
+        {
+            endGame = true;
+            ActionLog(true);
+            Application.Quit();
+        }
+    }
+
+   
+
+    public void ActionLog()
+    {
+        actionText.text = "";
+        events.Add("The player defeated an enemy! Their score is now" + score + "\n" + "\n");
+
+        foreach(string s in events)
+        {
+            actionText.text += s;
+        }
+    }
+
+    public void ActionLog(bool won)
+    {
+        actionText.text = "";
+
+        if(won == true)
+        {
+            events.Add("The player won! Their score is" + score + "\n");
+
+        }
+
+        else
+        {
+            events.Add("The player lost. Thier Score is" + score + "\n");
+
+        }
+
+        foreach(string s in events)
+        {
+            actionText.text += s;
+        }
+    }
+
+    // Update is called once per frame
+    
+}
 
 ```
 
@@ -990,7 +1058,27 @@ The player can lose through the following situations:
 
 ```csharp
 
-// Insert the verified win-condition code here.
+public void ActionLog(bool won)
+    {
+        actionText.text = "";
+
+        if(won == true)
+        {
+            events.Add("The player won! Their score is" + score + "\n");
+
+        }
+
+        else
+        {
+            events.Add("The player lost. Thier Score is" + score + "\n");
+
+        }
+
+        foreach(string s in events)
+        {
+            actionText.text += s;
+        }
+    }
 
 ```
 
@@ -998,53 +1086,19 @@ The player can lose through the following situations:
 
 ```csharp
 
-// Insert the verified lose-condition code here.
+private bool endGame = false;
+   
+    void Update()
+    {
+        if(score == 5 && !endGame)
+        {
+            endGame = true;
+            ActionLog(true);
+            Application.Quit();
+        }
+    }
 
 ```
-
-### Screenshot
-
-![Game States](images/game-states.png)
-
----
-
-#  11. User Interface and Canvas
-
-Unity's Canvas system was used for the game's lose-state presentation.
-
-When the player is defeated, the GameManager triggers the lose state, allowing the corresponding UI to be displayed.
-
-This connects gameplay events with the visual interface presented to the player.
-
-### Implemented Functionality
-
-- Canvas-based UI.
-- Lose-state presentation.
-- UI connected to the GameManager's lose condition.
-
-### UI Implementation
-
-**Relevant source file:** `[Insert actual UI or GameManager script filename]`
-
-```csharp
-
-// Insert the actual UI-related code here, if applicable.
-
-```
-
-### UI Documentation
-
-| Component | Purpose |
-|---|---|
-| Canvas | Holds the UI elements |
-| Lose UI | Displays the lose-state presentation |
-| GameManager | Triggers the lose state |
-
-### Screenshot
-
-![Game Over UI](images/game-over-ui.png)
-
----
 
 #  12. Sprite Sheets and Animation
 
@@ -1088,9 +1142,6 @@ The sprite sheet was imported into Unity and sliced into individual sprite frame
 
 These frames provided the visual assets used to assemble the player's animation clips.
 
-**Screenshot:**
-
-![Sprite Sheet Slicing](images/sprite-sheet-slicing.png)
 
 ### Animation Clips
 
