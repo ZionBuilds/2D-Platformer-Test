@@ -694,7 +694,7 @@ public class ProjectileScript : MonoBehaviour
 
 ### Screenshot
 
-![Shooting Mechanic](images/shooting-system.png)
+
 
 ---
 
